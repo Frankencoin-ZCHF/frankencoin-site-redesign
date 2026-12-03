@@ -40,6 +40,10 @@
         {
           "label": "Auf Kraken kaufen",
           "href": "https://www.kraken.com/prices/frankencoin"
+        },
+        {
+          "label": "ether.fi-Karte mit Schweizer IBAN holen",
+          "href": "https://www.ether.fi/@6e06d8c4"
         }
       ]
     }
