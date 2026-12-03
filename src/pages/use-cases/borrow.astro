@@ -7,6 +7,7 @@ import FaqList from "../../components/LP/FaqList.astro";
 import FaqJsonLd from "../../components/LP/FaqJsonLd.astro";
 import StickyCTA from "../../components/StickyCTA/StickyCTA.astro";
 import CtaBand from "../../components/LP/CtaBand.astro";
+import Steps from "../../components/Steps/Steps.astro";
 import { getLanguageFromURL, loadContent } from "../../utils/i18n";
 import { getBorrowOptions } from "../../utils/liveStats";
 import { formatPct } from "../../utils/fcsStats";
@@ -126,7 +127,11 @@ Astro.response.headers.set("Cache-Control", "public, max-age=300, s-maxage=300")
     <p class="mt-4 ty-xs text-[var(--color-neutral-550)] m-0">{c.example.note}</p>
   </LPSection>
 
-  <LPSection title={c.faqHead.title} split><FaqList items={c.faq} /></LPSection>
+  <LPSection id="start" title={c.steps.title} subtitle={c.steps.subtitle}>
+    <Steps steps={c.steps.items} />
+  </LPSection>
+
+  <LPSection title={c.faqHead.title} split accent><FaqList items={c.faq} /></LPSection>
   <CtaBand {...c.cta} />
   <StickyCTA label={c.sticky.label} sub={c.sticky.sub} href="/use-cases/borrow#rates" />
 </Base>

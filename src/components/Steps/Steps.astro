@@ -1,11 +1,12 @@
 ---
 /**
  * Numbered steps with one action each ("Do it in 3 steps").
- * Props: steps: { title, body, cta?: { label, href, external? } }[]
+ * Props: steps: { title, body, cta?: { label, href, external? }, cta2?: same, shown as a lighter second button }[]
  */
 import { getLanguageFromURL, getLocalizedPath } from "../../utils/i18n";
 
-interface Step { title: string; body: string; cta?: { label: string; href: string; external?: boolean } }
+interface Cta { label: string; href: string; external?: boolean }
+interface Step { title: string; body: string; cta?: Cta; cta2?: Cta }
 const { steps } = Astro.props as { steps: Step[] };
 const lang = getLanguageFromURL(Astro.url.pathname);
 const href = (h: string) => (h.startsWith("/") ? getLocalizedPath(h, lang) : h);
@@ -17,15 +18,17 @@ const href = (h: string) => (h.startsWith("/") ? getLocalizedPath(h, lang) : h);
       <span class="text-[40px] font-black leading-none text-[#5bb8dc]/70">{String(i + 1).padStart(2, "0")}</span>
       <h3 class="ty-title-3 font-black text-[var(--color-brand-deep-blue)] m-0">{s.title}</h3>
       <p class="ty-body-3 text-[var(--color-neutral-650)] flex-1">{s.body}</p>
-      {s.cta && (
-        <a
-          href={href(s.cta.href)}
-          target={s.cta.external ? "_blank" : undefined}
-          rel={s.cta.external ? "noopener noreferrer" : undefined}
-          class="inline-flex items-center justify-center rounded-full bg-[var(--color-brand-deep-blue)] px-5 py-3 ty-body-3 font-bold text-white hover:bg-[var(--color-brand-swiss)] transition-colors"
-        >
-          {s.cta.label}
-        </a>
+      {(s.cta || s.cta2) && (
+        <div class="flex flex-col gap-2">
+          {s.cta && (
+            <a href={href(s.cta.href)} target={s.cta.external ? "_blank" : undefined} rel={s.cta.external ? "noopener noreferrer" : undefined}
+              class="inline-flex items-center justify-center rounded-full bg-[var(--color-brand-deep-blue)] px-5 py-3 ty-body-3 font-bold text-white hover:bg-[var(--color-brand-swiss)] transition-colors">{s.cta.label}</a>
+          )}
+          {s.cta2 && (
+            <a href={href(s.cta2.href)} target={s.cta2.external ? "_blank" : undefined} rel={s.cta2.external ? "noopener noreferrer" : undefined}
+              class="inline-flex items-center justify-center rounded-full border border-[var(--color-gray-30)] bg-white px-5 py-3 ty-body-3 font-bold text-[var(--color-brand-deep-blue)] hover:border-[var(--color-brand-deep-blue)] transition-colors">{s.cta2.label}</a>
+          )}
+        </div>
       )}
     </li>
   ))}

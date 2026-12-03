@@ -87,6 +87,38 @@
     ],
     "note": "The interest in the table is quoted on the amount you repay: here 500 / 8,000 = 6.25% a year."
   },
+  "steps": {
+    "title": "Borrow in three steps",
+    "subtitle": "No account, no credit check. You need the collateral and a little ETH for fees in an Ethereum wallet.",
+    "items": [
+      {
+        "title": "Pick a collateral",
+        "body": "Compare loan-to-value, rate and maturity in the table above. Each row is an existing position whose terms you copy.",
+        "cta": {
+          "label": "See collateral and rates",
+          "href": "#rates"
+        }
+      },
+      {
+        "title": "Lock it and mint ZCHF",
+        "body": "In the app, set the amount and term and see the exact numbers before you sign. The interest for the term is paid upfront; the francs arrive in your wallet.",
+        "cta": {
+          "label": "Open the app",
+          "href": "https://app.frankencoin.com/mint",
+          "external": true
+        }
+      },
+      {
+        "title": "Repay or roll over",
+        "body": "Repay any time before maturity to get the collateral back, or roll over to extend. Add collateral or repay part of the loan to lower the liquidation risk.",
+        "cta": {
+          "label": "How positions work",
+          "href": "https://docs.frankencoin.com/positions",
+          "external": true
+        }
+      }
+    ]
+  },
   "faqHead": {
     "title": "Before you start."
   },

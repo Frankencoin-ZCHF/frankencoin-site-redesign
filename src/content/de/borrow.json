@@ -87,6 +87,38 @@
     ],
     "note": "Der Zins in der Tabelle bezieht sich auf den Rückzahlungsbetrag: hier 500 / 8'000 = 6.25% pro Jahr."
   },
+  "steps": {
+    "title": "In drei Schritten zum Kredit",
+    "subtitle": "Kein Konto, keine Bonitätsprüfung. Sie brauchen die Sicherheit und etwas ETH für Gebühren in einer Ethereum-Wallet.",
+    "items": [
+      {
+        "title": "Sicherheit wählen",
+        "body": "Vergleichen Sie Beleihungswert, Zins und Laufzeit in der Tabelle oben. Jede Zeile ist eine bestehende Position, deren Konditionen Sie übernehmen.",
+        "cta": {
+          "label": "Sicherheiten und Zinsen",
+          "href": "#rates"
+        }
+      },
+      {
+        "title": "Hinterlegen und ZCHF prägen",
+        "body": "In der App Betrag und Laufzeit wählen und die genauen Zahlen sehen, bevor Sie unterschreiben. Der Zins für die Laufzeit wird im Voraus bezahlt; die Franken landen in Ihrer Wallet.",
+        "cta": {
+          "label": "App öffnen",
+          "href": "https://app.frankencoin.com/mint",
+          "external": true
+        }
+      },
+      {
+        "title": "Zurückzahlen oder verlängern",
+        "body": "Zahlen Sie jederzeit vor Fälligkeit zurück, um die Sicherheit zurückzuerhalten, oder verlängern Sie. Mehr Sicherheit oder eine Teilrückzahlung senkt das Liquidationsrisiko.",
+        "cta": {
+          "label": "So funktionieren Positionen",
+          "href": "https://docs.frankencoin.com/positions",
+          "external": true
+        }
+      }
+    ]
+  },
   "faqHead": {
     "title": "Bevor Sie starten."
   },

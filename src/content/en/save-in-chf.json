@@ -11,8 +11,8 @@
       "href": "https://app.frankencoin.com/savings"
     },
     "secondary": {
-      "label": "Where the interest comes from",
-      "href": "#interest"
+      "label": "How to start",
+      "href": "#start"
     }
   },
   "figures": {
@@ -43,6 +43,11 @@
         "cta": {
           "label": "Buy by bank transfer",
           "href": "https://www.mtpelerin.com/buy-zchf-frankencoin",
+          "external": true
+        },
+        "cta2": {
+          "label": "Swap from USDC or ETH",
+          "href": "https://swap.cow.fi/#/1/swap/USDC/ZCHF",
           "external": true
         }
       },
