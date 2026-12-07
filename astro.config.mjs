@@ -49,6 +49,11 @@ export default defineConfig({
 		'/20260209': '/20260209 ZCHF MiCA Frankencoin Association Public Summary FINAL.pdf',
 		'/de/20260209': '/20260209 ZCHF MiCA Frankencoin Association Public Summary FINAL.pdf',
 		'/thesis-preprint-frankencoin.pdf': 'https://www.zora.uzh.ch/entities/publication/b1bff836-6852-457d-93e6-496807db37fa',
+		'/thesis-frankencoin.pdf': 'https://www.zora.uzh.ch/entities/publication/b1bff836-6852-457d-93e6-496807db37fa',
+		// Old pages Google still crawls (Search Console 404s, Dec 2026). French is switched off for now.
+		'/attestations': '/transparency',
+		// 302, not 301: French is only switched off for now (src/utils/i18n.ts).
+		'/fr': { status: 302, destination: '/' },
 
 		// Paths people guess.
 		'/savings': '/use-cases/save-in-chf',
