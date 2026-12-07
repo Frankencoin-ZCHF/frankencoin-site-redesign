@@ -108,8 +108,10 @@ ZCHF is the Frankencoin stablecoin. It is Swiss-franc-denominated and intended t
 Main Ethereum token address:
 `0xB58E61C3098d85632Df34EecfB899A1Ed80921cB`
 
-Common bridged ZCHF address on Polygon, Arbitrum, Optimism, Base, Avalanche, Gnosis and Sonic:
+Common bridged ZCHF address on Polygon, Arbitrum, Optimism, Base and Gnosis:
 `0xD4dD9e2F021BB459D5A5f6c24C12fE09c5D45553`
+
+The Avalanche and Sonic deployments (same address) are retired and no longer bridgeable.
 
 Verify current deployments on https://frankencoin.com/token before integrating.
 
