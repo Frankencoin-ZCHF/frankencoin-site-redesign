@@ -33,7 +33,7 @@
         "cta": "So funktioniert die Empfehlung"
       }
     ],
-    "chains": "ZCHF ist ein Standard-ERC-20 (18 Dezimalstellen) auf Ethereum, Base, Arbitrum, Optimism, Polygon, Gnosis, Avalanche und Sonic, gebridgt mit Chainlink CCIP."
+    "chains": "ZCHF ist ein Standard-ERC-20 (18 Dezimalstellen) auf Ethereum, Base, Arbitrum, Optimism, Polygon und Gnosis, gebridgt mit Chainlink CCIP."
   },
   "options": {
     "title": "Zwei Wege zur Integration",

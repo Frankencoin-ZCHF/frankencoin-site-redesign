@@ -15,7 +15,7 @@ const isAdvanced = (a: any) => Boolean(a.advanced) || /writeContract|write_contr
 const short = (addr: string) => `${addr.slice(0, 6)}…${addr.slice(-4)}`;
 
 const groups = [
-  { id: "zchf", title: c.tokens.title, subtitle: c.tokens.subtitle, chains: c.tokens.chains },
+  { id: "zchf", title: c.tokens.title, subtitle: c.tokens.subtitle, chains: [...c.tokens.chains].sort((a: any, b: any) => Number(!!a.retired) - Number(!!b.retired)) },
   { id: "fcs", title: c.fcs.title, subtitle: c.fcs.subtitle, chains: [c.fcs.chain] },
   { id: "svzchf", title: c.svzchf.title, subtitle: c.svzchf.subtitle, chains: c.svzchf.chains },
 ];
@@ -35,10 +35,13 @@ const groups = [
           const normal = ch.actions.filter((a: any) => !isAdvanced(a));
           const advanced = ch.actions.filter(isAdvanced);
           return (
-            <div role="row" class="grid md:grid-cols-[9rem_minmax(0,1fr)_minmax(0,1.1fr)] gap-3 md:gap-6 px-6 py-5 border-b border-[var(--color-gray-20)] last:border-b-0 items-start">
+            <div role="row" class:list={["grid md:grid-cols-[9rem_minmax(0,1fr)_minmax(0,1.1fr)] gap-3 md:gap-6 px-6 py-5 border-b border-[var(--color-gray-20)] last:border-b-0 items-start", ch.retired && "bg-[var(--color-gray-10)] opacity-60"]}>
               <div role="cell" class="flex items-center gap-3 min-w-0">
                 <img src={ch.image} alt="" width="32" height="32" class="h-8 w-8 shrink-0 rounded-full object-contain" loading="lazy" />
-                <span class="ty-body-2 font-black text-[var(--color-brand-deep-blue)]">{ch.name}</span>
+                <div class="min-w-0">
+                  <span class="ty-body-2 font-black text-[var(--color-brand-deep-blue)]">{ch.name}</span>
+                  {ch.retired && <span class="block w-fit rounded bg-[var(--color-gray-20)] px-2 py-0.5 ty-xs text-[var(--color-neutral-700)]">{L.retired}</span>}
+                </div>
               </div>
               <div role="cell" class="min-w-0" x-data="{ copied: false }">
                 <div class="flex items-center gap-2 min-w-0">

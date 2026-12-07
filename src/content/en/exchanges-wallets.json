@@ -33,7 +33,7 @@
         "cta": "How referral works"
       }
     ],
-    "chains": "ZCHF is a standard ERC-20 (18 decimals) on Ethereum, Base, Arbitrum, Optimism, Polygon, Gnosis, Avalanche and Sonic, bridged with Chainlink CCIP."
+    "chains": "ZCHF is a standard ERC-20 (18 decimals) on Ethereum, Base, Arbitrum, Optimism, Polygon and Gnosis, bridged with Chainlink CCIP."
   },
   "options": {
     "title": "Two ways to integrate",
