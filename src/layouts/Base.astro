@@ -142,6 +142,47 @@ const site = await loadSharedContent("site", currentLang);
         } catch (e) {}
       })();
     </script>
+    <!-- UTM tags on links to the app, so the app's own analytics can tell which visitors came from this site
+         (and from which page and section) before they save or mint. Independent of the cookie banner: the tags
+         describe the link, not the visitor. Existing utm_* on a link are kept; data-fc-href keeps the untagged
+         address for the GA click events below. -->
+    <script is:inline>
+      (function () {
+        var tag = function (a) {
+          try {
+            if (!a || a.hasAttribute("data-fc-href")) return;
+            var raw = a.getAttribute("href") || "";
+            var url = new URL(raw, location.href);
+            if (url.hostname !== "app.frankencoin.com") return;
+            var section = a.closest("section[id], [data-track], footer, header");
+            var place = section ? section.id || section.getAttribute("data-track") || section.tagName.toLowerCase() : "";
+            if (!place) {
+              // Sections without an id: "hero" for the first one, otherwise their heading as a slug.
+              var s = a.closest("section");
+              var h = s && s.querySelector("h1, h2, h3");
+              if (s && s === document.querySelector("main section")) place = "hero";
+              else if (h) place = h.textContent.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40);
+              place = place || "page";
+            }
+            var page = location.pathname.replace(/^\/+|\/+$/g, "") || "home";
+            var set = function (k, v) { if (!url.searchParams.has(k)) url.searchParams.set(k, v); };
+            set("utm_source", "frankencoin.com");
+            set("utm_medium", "website");
+            set("utm_campaign", page);
+            set("utm_content", place);
+            a.setAttribute("data-fc-href", raw);
+            a.setAttribute("href", url.toString());
+          } catch (e) {}
+        };
+        var all = function () { document.querySelectorAll('a[href*="app.frankencoin.com"]').forEach(tag); };
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", all);
+        else all();
+        // Links added later by page scripts get tagged on the way out.
+        ["click", "auxclick", "contextmenu"].forEach(function (t) {
+          document.addEventListener(t, function (e) { tag(e.target && e.target.closest ? e.target.closest("a[href]") : null); }, true);
+        });
+      })();
+    </script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-RNM9S018ES"></script>
     <script>
       function gtag() {
@@ -162,7 +203,7 @@ const site = await loadSharedContent("site", currentLang);
         function (e) {
           var el = e.target && e.target.closest ? e.target.closest("a[href], button") : null;
           if (!el) return;
-          var href = el.getAttribute("href") || "";
+          var href = el.getAttribute("data-fc-href") || el.getAttribute("href") || "";
           var text = (el.innerText || el.getAttribute("aria-label") || "").replace(/\s+/g, " ").trim().slice(0, 80);
           var section = el.closest("section[id], [data-track], footer, header");
           var isButton = el.tagName === "BUTTON" || el.classList.contains("pxb") || /(^|\s)(btn|button)(\s|$|-)/.test(el.className || "");
