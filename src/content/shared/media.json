@@ -1,6 +1,7 @@
 {
   "_comment": "This file contains media content (articles and videos) and manual metadata overrides. Open Graph data is fetched by default for articles. Only add manual overrides when you need to override specific fields.",
   "articles": [
+    "https://bitcoinnews.ch/62825/frankencoin-trotzt-dem-krypto-crash-warum-der-digitale-franken-stabil-blieb/",
     "https://newsletter.outofpilot.com/frankencoin",
     "https://www.tippinpoint.ch/erst-die-blockchain-macht-hayeks-vision-moglich/",
     "https://www.allnews.ch/content/produits/un-stablecoin-en-francs-suisses-arrive-sur-kraken",
@@ -58,6 +59,13 @@
     "https://youtu.be/YF_a7A7lwoQ"
   ],
   "articleMetadata": {
+    "https://bitcoinnews.ch/62825/frankencoin-trotzt-dem-krypto-crash-warum-der-digitale-franken-stabil-blieb/": {
+      "title": "Frankencoin trotzt dem Krypto-Crash: Warum der digitale Franken stabil blieb",
+      "description": "Am ersten Dezember-Wochenende stürzte Bitcoin auf rund 41'000 Dollar ab, und gehebelte Positionen im Wert von Milliarden wurden liquidiert. Der Frankencoin hielt in dieser Zeit seine Bindung an den Schweizer Franken. Das «System Health»-Dashboard des Protokolls zeigt, warum: Die Sicherheiten sind weiterhin deutlich mehr wert als die umlaufenden Coins. Bitcoin News Schweiz ordnet ein, was",
+      "image": "https://bitcoinnews.ch/wp-content/uploads/2015/10/bitcoinschweiz.png",
+      "siteName": "Bitcoin Switzerland News",
+      "publishedDate": "Dec 10, 2026"
+    },
     "https://newsletter.outofpilot.com/frankencoin": {
       "title": "From a PhD Thesis to $70M in Collateral: The Swiss Franc Stablecoin Story",
       "description": "Johannes Kern on the Swiss franc stablecoin",
