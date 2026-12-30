@@ -16,6 +16,20 @@
       "association": true
     },
     {
+      "name": "frankencoin.velebit.eth.limo",
+      "url": "https://frankencoin.velebit.eth.limo",
+      "creator": "Velebit",
+      "creatorUrl": "https://github.com/SmuxC",
+      "repo": "https://github.com/SmuxC/velebit-frankencoin",
+      "notes": "Withdraw-only. Decentralized fallback access via IPFS and ENS, with a reproducible CID and Safe support.",
+      "features": {
+        "openSource": true,
+        "ownDomain": true,
+        "selfHostedApi": false,
+        "selfHostedIndexer": false
+      }
+    },
+    {
       "name": "zchf.app",
       "url": "https://zchf.app",
       "creator": "dnbjn",
